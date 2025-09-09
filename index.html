@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil - Mon site</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+ <!-- Navbar -->
+<nav class="navbar">
+<div class="logo">
+<a href="index.html">
+<img src="assets/images/logo.jpg" alt="Logo" />
+</a>
+</div>
+<ul class="nav-links">
+<li><a href="index.html">Accueil</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="about.html">Qui sommes-nous</a></li>
+<li><a href="contact.html" class="active">Contact</a></li>
+</ul>
+</nav>
+
+  <!-- Hero full screen -->
+  <section class="hero">
+    <div class="hero-background"></div>
+    <div class="hero-content">
+      <h1>La connexion entre l'Homme et l'IA</h1>
+      <p>Explorez un futur où intelligence humaine et artificielle avancent ensemble.</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>Nos valeurs</h2>
+    <div class="about-cards">
+      <div class="about-card">
+        <h3>Notre Vision</h3>
+        <p>
+          Créer un futur où l'Homme et l'IA travaillent ensemble pour améliorer
+          la créativité, la productivité et la qualité de vie.
+        </p>
+      </div>
+      <div class="about-card">
+        <h3>Nos Valeurs</h3>
+        <p>
+          Innovation, transparence et design réfléchi.
+          Nous croyons en une technologie au service de l'humain.
+        </p>
+      </div>
+      <div class="about-card">
+        <h3>Notre Objectif</h3>
+        <p>
+          Guider nos clients vers des solutions plus rapides et plus intelligentes,
+          sans jamais sacrifier la qualité.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team" class="team">
+    <h2>Qui sommes-nous ?</h2>
+    <p class="team-intro">
+      Deux jeunes, une passion commune : <span>les nouvelles technologies</span>.
+      Inspirés depuis toujours par l'innovation, nous croyons en la force de la créativité et du travail d'équipe.
+    </p>
+    <div class="team-cards">
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="assets/images/nilay.jpg" alt="Batuhan">
+        </div>
+        <h3>Batuhan akalin</h3>
+        <p>Étudiant en psychologie, passionné par l'innovation et la création d'expériences uniques.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="assets/images/associe.jpg" alt="Ilhan">
+        </div>
+        <h3>Ilhan Arslan</h3>
+        <p>Créatif et toujours tourné vers l'avenir, il met l'accent sur le design et les solutions intelligentes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <h2>Nos Services</h2>
+    <div class="services-visual">
+      <div class="service-block">
+        <div class="service-icon">🤖</div>
+        <h3>Automatisation</h3>
+        <p>Nous optimisons vos tâches répétitives dans la logistique pour vous faire gagner un temps précieux.</p>
+      </div>
+      <div class="service-block">
+        <div class="service-icon">💻</div>
+        <h3>Web Design</h3>
+        <p>Des sites Internet design et performants pour révéler votre présence en ligne.</p>
+      </div>
+    </div>
+    <button class="cta-button" id="ctaButton">Découvrez nos solutions →</button>
+  </section>
+
+  <!-- Overlay de transition -->
+  <div class="page-transition" id="pageTransition">
+    <div class="transition-overlay"></div>
+    <div class="transition-particles" id="particles"></div>
+    <div class="transition-text">Chargement de nos services...</div>
+  </div>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const ctaButton = document.querySelector('.cta-button');
+    const pageTransition = document.getElementById('pageTransition');
+    const particlesContainer = document.getElementById('particles');
+
+    function createParticles() {
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 2 + 's';
+        particle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    function startTransition() {
+      document.body.classList.add('transitioning');
+      createParticles();
+      pageTransition.classList.add('active');
+      ctaButton.style.animation = 'shake 0.5s ease-in-out';
+      
+      setTimeout(() => {
+        window.location.href = 'services.html';
+      }, 3000);
+    }
+
+    ctaButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      startTransition();
+    });
+
+    const shakeKeyframes = `
+      @keyframes shake {
+        0%, 100% { transform: scale(1.05) translateX(0); }
+        25% { transform: scale(1.05) translateX(-5px); }
+        75% { transform: scale(1.05) translateX(5px); }
+      }
+    `;
+    
+    const style = document.createElement('style');
+    style.textContent = shakeKeyframes;
+    document.head.appendChild(style);
+  });
+  </script>
+
+  <footer class="site-footer" role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">
+        <img src="assets/images/logo.jpg" alt="Mon site — logo">
+      </a>
+      <p class="footer-tagline">La connexion entre l'Homme et l'IA.</p>
+      <a href="contact.html" class="footer-cta">Discutons de votre projet</a>
+    </div>
+
+    <nav class="footer-links" aria-label="Navigation pied de page">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="#services.html">Services</a></li>
+        <li><a href="#about.html">Qui sommes-nous</a></li>
+        <li><a href="blog.html">What is</a></li>
+        <li><a href="#contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <address>
+        Mulhouse, France<br>
+        <a href="mailto:contact@tonsite.fr">contact@tonsite.fr</a><br>
+        <a href="tel:+33XXXXXXXXX">+33 X XX XX XX XX</a>
+      </address>
+      <div class="footer-socials" aria-label="Réseaux sociaux">
+        <a href="#" aria-label="Instagram" class="social-icon" title="Instagram">
+          <!-- Icône Instagram (SVG) -->
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5A5.5 5.5 0 1 1 6.5 13A5.5 5.5 0 0 1 12 7.5m0 2A3.5 3.5 0 1 0 15.5 13A3.5 3.5 0 0 0 12 9.5M17.75 6A1.25 1.25 0 1 1 16.5 7.25A1.25 1.25 0 0 1 17.75 6"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn" class="social-icon" title="LinkedIn">
+          <!-- Icône LinkedIn (SVG) -->
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-9.6 7H7v8h2.4zM8.2 6.5A1.4 1.4 0 1 0 8.2 9.3A1.4 1.4 0 0 0 8.2 6.5M20 13.5c0-2.7-1.4-4-3.4-4A2.9 2.9 0 0 0 14 11h-.1V10H11.5V18H14v-4c0-1.1.6-2 1.8-2s1.7.9 1.7 2v4H20z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <h4>Légal</h4>
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+        <li><a href="cgu-cgv.html">CGU / CGV</a></li>
+        <li><button type="button" class="cookie-pref">Préférences cookies</button></li>
+      </ul>
+      <!-- Remplis si applicable -->
+      <p class="company-ids">SIRET : ______ • TVA : ______ • RCS : ______</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> Mon site — Tous droits réservés.</p>
+  </div>
+</footer>
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>

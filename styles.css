@@ -1,0 +1,641 @@
+/* Reset rapide */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Style général */
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar - identique aux autres pages */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 8px 25px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar:hover {
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+}
+
+.logo img {
+    height: 40px;
+    width: auto;
+    border-radius: 8px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #1a1a1a;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    color: #0ea5a3;
+    background: rgba(14, 165, 163, 0.1);
+}
+
+/* Hero section */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 70vh; /* hauteur = 70% de l'écran */
+  background: url("../assets/images/hero2.png") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+/* Overlay sombre pour lisibilité */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* filtre noir transparent */
+}
+
+/* Contenu texte */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  padding: 20px;
+  animation: fadeInUp 1.5s ease; /* animation au chargement */
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  animation: slideIn 2s ease-in-out;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Hero full screen */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* prend toute la hauteur de l’écran */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../assets/images/hero.jpg") center/cover no-repeat;
+  background-attachment: fixed; /* effet parallaxe léger */
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  padding: 20px;
+}
+
+/* Section About */
+.about {
+  padding: 60px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+  color: #111;
+}
+
+/* Container des cartes */
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Carte individuelle */
+.about-card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Animation légère au survol */
+.about-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* Effet de brillance */
+.about-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 70%);
+  transform: rotate(25deg);
+  transition: transform 0.6s ease;
+  opacity: 0;
+}
+
+.about-card:hover::before {
+  opacity: 1;
+  transform: translateX(200%) rotate(25deg);
+}
+
+.about-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: #0ea5a3;
+}
+
+.about-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* Team Section */
+.team {
+  position: relative;
+  padding: 60px 10px;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+  color: white;
+  background-color: #0ea5a3; /* couleur principale en arrière-plan */
+}
+
+/* Overlay blobs abstraits animés */
+.team::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -30%;
+  width: 160%;
+  height: 160%;
+  background: radial-gradient(circle at 25% 25%, rgba(0,64,128,0.4), transparent 40%),
+              radial-gradient(circle at 75% 20%, rgba(0,102,153,0.35), transparent 40%),
+              radial-gradient(circle at 50% 60%, rgba(0,51,102,0.3), transparent 50%);
+  background-size: cover;
+  animation: moveBlobs 30s linear infinite;
+  z-index: -1;
+  border-radius: 0;
+}
+
+/* Animation des blobs */
+@keyframes moveBlobs {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(20px, -15px) rotate(30deg); }
+  50% { transform: translate(-25px, 20px) rotate(60deg); }
+  75% { transform: translate(15px, -20px) rotate(120deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+
+/* Garder le texte au-dessus des blobs */
+.team h2, .team p {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cartes team */
+.team-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* Team Card existantes restent inchangées */
+
+.team h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+.team-intro {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto 60px;
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+.team-intro span {
+  color: #0ea5a3;
+  font-weight: bold;
+}
+
+/* Cartes team */
+.team-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+}
+
+.team-card {
+  background: #f9f9f9;
+  padding: 40px 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 300px;
+  text-align: center;
+}
+
+.team-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* Photo ronde */
+.team-photo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #0ea5a3;
+}
+
+.team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Nom et description */
+.team-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #0ea5a3;
+}
+
+.team-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* Services Section */
+.services {
+  padding: 100px 20px;
+  background: #ffffff; /* fond blanc pour contraste */
+  color: #111;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Titre */
+.services h2 {
+  font-size: 2.8rem;
+  margin-bottom: 60px;
+  color: #0ea5a3;
+}
+
+/* Conteneur visuel des services */
+.services-visual {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+/* Bloc de service */
+.service-block {
+  flex: 1 1 300px;
+  max-width: 320px;
+  text-align: center;
+  position: relative;
+  padding: 40px 20px;
+  border-radius: 40px;
+  background: #f0f8ff; /* léger bleu très clair */
+  clip-path: polygon(0 0, 100% 10%, 100% 90%, 0 100%); /* forme décalée et originale */
+  transition: transform 0.5s ease;
+}
+
+.service-block:hover {
+  transform: translateY(-15px) rotate(-1deg);
+}
+
+/* Icônes animées */
+.service-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Titres et textes */
+.service-block h3 {
+  font-size: 1.5rem;
+  color: #0ea5a3;
+  margin-bottom: 15px;
+}
+
+.service-block p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* Bouton CTA */
+.cta-button {
+  margin-top: 60px;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  background: #0ea5a3;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.cta-button:hover {
+  background: #0c8e8a;
+  transform: scale(1.05);
+}
+
+/* Animation de transition complète */
+.page-transition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.page-transition.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.transition-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #0ea5a3, #667eea, #764ba2);
+  transform: scale(0);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+  transition: all 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.page-transition.active .transition-overlay {
+  transform: translate(-50%, -50%) scale(3);
+  border-radius: 0%;
+}
+
+.transition-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: particleFloat 2s ease-out forwards;
+}
+
+@keyframes particleFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(100vh) scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(50vh) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10vh) scale(0);
+  }
+}
+
+.transition-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 2.5rem;
+  font-weight: bold;
+  opacity: 0;
+  transition: all 0.8s ease;
+  z-index: 1;
+}
+
+.page-transition.active .transition-text {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+body.transitioning {
+  overflow: hidden;
+}
+
+body.transitioning .navbar {
+  transform: translateX(-50%) translateY(-100px);
+  opacity: 0;
+}
+
+body.transitioning .hero,
+body.transitioning .about,
+body.transitioning .team,
+body.transitioning .services {
+  transform: scale(0.8);
+  opacity: 0.3;
+  filter: blur(10px);
+}
+
+@media (max-width: 768px) {
+  .transition-text {
+    font-size: 1.8rem;
+  }
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background: #0f1f22;  /* sombre, accent plus lisible */
+  color: #ffffff;
+  padding: 60px 20px 30px;
+  margin-top: 60px;
+}
+
+.site-footer a { color: #d9f7f6; text-decoration: none; }
+.site-footer a:hover, .site-footer a:focus { color: #0ea5a3; }
+
+.footer-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.footer-logo img { height: 48px; width: auto; border-radius: 10px; }
+.footer-tagline { margin: 12px 0 18px; opacity: 0.9; }
+
+.footer-cta {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #0ea5a3;
+  color: #fff;
+  font-weight: 600;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  box-shadow: 0 8px 20px rgba(14,165,163,.25);
+}
+.footer-cta:hover { transform: translateY(-2px); background: #0c8e8a; }
+
+.footer-links h4,
+.footer-contact h4,
+.footer-legal h4 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  color: #cfeeed;
+  letter-spacing: .2px;
+}
+
+.footer-links ul,
+.footer-legal ul { list-style: none; display: grid; gap: 8px; }
+
+.footer-contact address { font-style: normal; line-height: 1.6; }
+.footer-contact a { display: inline-block; }
+
+.footer-socials { margin-top: 12px; display: flex; gap: 10px; }
+.social-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.06); }
+.social-icon:hover { background: rgba(255,255,255,.12); color: #0ea5a3; }
+
+.company-ids { margin-top: 10px; font-size: .9rem; opacity: .8; }
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 22px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.1);
+  text-align: center;
+  font-size: .95rem;
+  opacity: .9;
+}
+
+/* Accessibilité focus visible */
+.site-footer a:focus-visible, .cookie-pref:focus-visible {
+  outline: 2px solid #0ea5a3;
+  outline-offset: 3px;
+}
+
+/* Bouton "Préférences cookies" */
+.cookie-pref {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.25);
+  color: #d9f7f6;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.cookie-pref:hover { border-color: #0ea5a3; color: #0ea5a3; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
